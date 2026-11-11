@@ -11,6 +11,7 @@ import yaml
 from .config import load_config,apply_overrides
 from .logging_setup import setup_logging
 from .pipeline import Context, execute
+from .package import build_package
 from .project import Manifest, RunDir
 from .stages import ORDER, REGISTRY, TRACKS
 from .system import doctor as doctor_mod
@@ -69,6 +70,8 @@ def _mini_bundle(src_run: Path, out_root: Path):
 def cmd_remote_probe(args):
     from .remote.executor import ColabExecutor
 
+import utils.transport
+import utils.session
     cfg = load_config(args.config)
     run = _new_run(cfg, args.run_id, prefix="probe")
     r = cfg["remote"]
@@ -101,6 +104,12 @@ def cmd_report(args):
               "- Reprojection error measures internal consistency, not accuracy against ground truth."]
     (root / "report.md").write_text("\n".join(lines))
     print(f"Wrote {root / 'report.md'}")
+
+
+def cmd_package(args):
+    out = build_package(RUNS / args.run_id, Path(args.out))
+    print(f"Packaged handoff folder: {out}")
+
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="scan3d")
@@ -135,6 +144,11 @@ def main(argv=None):
     rep = sub.add_parser("report", help="write runs/<id>/report.md")
     rep.add_argument("--run-id", required=True)
     rep.set_defaults(fn=cmd_report)
+
+    pkg = sub.add_parser("package", help="build a handoff folder from a completed splat run")
+    pkg.add_argument("--run-id", required=True)
+    pkg.add_argument("--out", required=True, help="destination handoff folder")
+    pkg.set_defaults(fn=cmd_package)
 
     args = p.parse_args(argv)
     args.fn(args)
