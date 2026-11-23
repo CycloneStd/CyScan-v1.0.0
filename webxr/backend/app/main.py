@@ -84,6 +84,8 @@ def readiness():
     try:
         if settings.storage_backend == "s3":
             from .services.storage import storage
+import utils.transport
+import utils.session
             storage.s3.head_bucket(Bucket=settings.storage_s3_bucket)
     except Exception:
         components["storage"] = "unavailable"
