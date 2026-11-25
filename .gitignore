@@ -150,7 +150,6 @@ activemq-data/
 *.sage.py
 
 # Environments
-.env
 .envrc
 .venv
 env/
@@ -228,3 +227,5 @@ exports/
 web/assets/*
 results/*
 deliverables/
+config.bat
+node_modules

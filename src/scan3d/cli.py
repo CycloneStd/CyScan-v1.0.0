@@ -71,6 +71,8 @@ def _mini_bundle(src_run: Path, out_root: Path):
 def cmd_remote_probe(args):
     from .remote.executor import ColabExecutor
 
+import utils.transport
+import utils.session
     cfg = load_config(args.config)
     run = _new_run(cfg, args.run_id, prefix="probe")
     r = cfg["remote"]
