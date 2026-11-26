@@ -43,6 +43,7 @@ htmlcov/
 .coverage
 .coverage.*
 .cache
+.tmp_pytest/
 nosetests.xml
 coverage.xml
 *.cover
@@ -150,7 +151,6 @@ activemq-data/
 *.sage.py
 
 # Environments
-.env
 .envrc
 .venv
 /webxr/backend/colab-config/
@@ -228,3 +228,5 @@ runs/
 exports/
 web/assets/*
 results/*
+config.bat
+node_modules
